@@ -1,0 +1,38 @@
+fragment OrderFields on Order {
+  id
+  status
+  totalCents
+  cancellationReason
+  createdAt
+  updatedAt
+  shippingAddress {
+    ...AddressFields
+  }
+  items {
+    productId
+    name
+    unitPriceCents
+    quantity
+    subtotalCents
+    product {
+      id
+      imageUrl
+      type
+    }
+  }
+}
+
+query Orders($page: Int, $pageSize: Int) {
+  orders(page: $page, pageSize: $pageSize) {
+    totalCount
+    items {
+      ...OrderFields
+    }
+  }
+}
+
+query Order($id: ID!) {
+  order(id: $id) {
+    ...OrderFields
+  }
+}

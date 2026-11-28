@@ -1,0 +1,54 @@
+# Lo que muestra una tarjeta de producto en las grillas.
+fragment ProductCardFields on Product {
+  id
+  name
+  type
+  priceCents
+  imageUrl
+  card {
+    setCode
+    setName
+    number
+    rarity
+    language
+    condition
+    grading {
+      company
+      grade
+    }
+  }
+  sealed {
+    setCode
+    setName
+    language
+  }
+  stock {
+    productId
+    available
+    lowStock
+  }
+}
+
+query Products($filter: ProductFilter, $page: Int, $pageSize: Int) {
+  products(filter: $filter, page: $page, pageSize: $pageSize) {
+    totalCount
+    items {
+      ...ProductCardFields
+    }
+  }
+}
+
+query Product($id: ID!) {
+  product(id: $id) {
+    ...ProductCardFields
+    description
+    card {
+      supertype
+      types
+    }
+    stock {
+      productId
+      reserved
+    }
+  }
+}

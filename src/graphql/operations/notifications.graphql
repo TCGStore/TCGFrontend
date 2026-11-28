@@ -1,0 +1,23 @@
+query Notifications($unreadOnly: Boolean, $page: Int, $pageSize: Int) {
+  notifications(unreadOnly: $unreadOnly, page: $page, pageSize: $pageSize) {
+    totalCount
+    items {
+      id
+      type
+      title
+      message
+      read
+      createdAt
+      orderId
+      productId
+    }
+  }
+}
+
+query UnreadNotificationCount {
+  unreadNotificationCount
+}
+
+mutation MarkNotificationsRead($ids: [ID!]) {
+  markNotificationsRead(ids: $ids)
+}

@@ -1,0 +1,37 @@
+mutation Chat($message: String!, $conversationId: ID) {
+  chat(message: $message, conversationId: $conversationId) {
+    conversationId
+    reply
+    actions {
+      actionId
+      kind
+      summary
+      expiresAt
+    }
+  }
+}
+
+mutation ConfirmAction($actionId: ID!) {
+  confirmAction(actionId: $actionId) {
+    kind
+    order {
+      ...OrderFields
+    }
+    stock {
+      productId
+      available
+      reserved
+      lowStock
+    }
+    # Acciones de catálogo (precio, edición, producto nuevo): vuelve el producto
+    # completo para que la caché de Apollo actualice ficha, catálogo y admin.
+    product {
+      ...ProductCardFields
+      description
+    }
+  }
+}
+
+mutation CancelAction($actionId: ID!) {
+  cancelAction(actionId: $actionId)
+}

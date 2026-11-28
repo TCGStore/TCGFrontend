@@ -1,0 +1,59 @@
+fragment CartFields on Cart {
+  totalCents
+  items {
+    productId
+    name
+    unitPriceCents
+    quantity
+    subtotalCents
+    product {
+      id
+      type
+      imageUrl
+      card {
+        setName
+        number
+        condition
+        language
+      }
+      sealed {
+        setName
+        language
+      }
+      stock {
+        productId
+        available
+      }
+    }
+  }
+}
+
+query Cart {
+  cart {
+    ...CartFields
+  }
+}
+
+mutation AddToCart($productId: ID!, $quantity: Int!) {
+  addToCart(productId: $productId, quantity: $quantity) {
+    ...CartFields
+  }
+}
+
+mutation UpdateCartItem($productId: ID!, $quantity: Int!) {
+  updateCartItem(productId: $productId, quantity: $quantity) {
+    ...CartFields
+  }
+}
+
+mutation ClearCart {
+  clearCart {
+    ...CartFields
+  }
+}
+
+mutation Checkout($shippingAddress: AddressInput) {
+  checkout(shippingAddress: $shippingAddress) {
+    ...OrderFields
+  }
+}

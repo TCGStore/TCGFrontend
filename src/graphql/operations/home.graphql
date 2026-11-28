@@ -1,0 +1,24 @@
+# Portada: una sola petición con las vitrinas.
+query HomeShelves {
+  cards: products(filter: { type: CARD }, pageSize: 18) {
+    totalCount
+    items {
+      ...ProductCardFields
+    }
+  }
+  boxes: products(filter: { type: BOOSTER_BOX }, pageSize: 6) {
+    items {
+      ...ProductCardFields
+    }
+  }
+  etbs: products(filter: { type: ELITE_TRAINER_BOX }, pageSize: 6) {
+    items {
+      ...ProductCardFields
+    }
+  }
+  packs: products(filter: { type: BOOSTER_PACK }, pageSize: 6) {
+    items {
+      ...ProductCardFields
+    }
+  }
+}
