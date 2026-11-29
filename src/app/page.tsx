@@ -8,12 +8,13 @@ import { ProductCard, ProductGridSkeleton } from "@/components/ProductCard";
 import { HomeShelvesDocument, type ProductCardFieldsFragment } from "@/graphql/generated";
 import { ENERGY_TYPES, SETS } from "@/lib/catalog";
 import { errorMessage } from "@/lib/errors";
+import { productImage } from "@/lib/images";
 
 const COMMON = new Set(["Common", "Uncommon", "Rare"]);
 
 /** Para el abanico de la portada: primero las rarezas altas, solo cartas con imagen. */
 function fanCards(cards: ProductCardFieldsFragment[]) {
-  const withImage = cards.filter((c) => c.imageUrl);
+  const withImage = cards.filter((c) => productImage(c.imageUrl));
   const special = withImage.filter((c) => c.card && !COMMON.has(c.card.rarity));
   return [...special, ...withImage.filter((c) => !special.includes(c))].slice(0, 5);
 }
@@ -64,7 +65,14 @@ export default function HomePage() {
                     zIndex: 20 - Math.abs(pose.r),
                   }}
                 >
-                  <Image src={card.imageUrl!} alt="" fill sizes="170px" priority={i === 2} />
+                  <Image
+                    src={card.imageUrl!}
+                    unoptimized={productImage(card.imageUrl)?.unoptimized}
+                    alt=""
+                    fill
+                    sizes="170px"
+                    priority={i === 2}
+                  />
                 </div>
               );
             })}
