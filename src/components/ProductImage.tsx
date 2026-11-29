@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import type { ProductType } from "@/graphql/generated";
 import { productTypeLabel } from "@/lib/catalog";
+import { productImage } from "@/lib/images";
 
 interface Props {
   name: string;
@@ -20,11 +21,19 @@ interface Props {
  */
 export function ProductImage({ name, type, imageUrl, setName, setCode, sizes = "200px", priority }: Props) {
   const isCard = type === "CARD";
+  const image = productImage(imageUrl);
 
   return (
     <div className={`product-image ${isCard ? "is-card" : "is-sealed"}`}>
-      {imageUrl ? (
-        <Image src={imageUrl} alt={name} fill sizes={sizes} priority={priority} />
+      {image ? (
+        <Image
+          src={image.src}
+          unoptimized={image.unoptimized}
+          alt={name}
+          fill
+          sizes={sizes}
+          priority={priority}
+        />
       ) : (
         <div className="sealed-art" role="img" aria-label={name}>
           <span className="sealed-kind">{productTypeLabel(type)}</span>
