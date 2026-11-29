@@ -163,7 +163,7 @@ export function ChatWidget() {
         role: "error",
         text: errorMessage(error, {
           SERVICE_UNAVAILABLE:
-            "El asistente no está disponible ahora. Revisa que el mcp-server tenga ANTHROPIC_API_KEY.",
+            "El asistente no está disponible ahora. Revisa que el mcp-server tenga GEMINI_API_KEY.",
           FAILED_PRECONDITION: "El asistente todavía está respondiendo tu mensaje anterior.",
         }),
       });
