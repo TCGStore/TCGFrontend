@@ -1,0 +1,22 @@
+mutation SetStock($productId: ID!, $available: Int!) {
+  setStock(productId: $productId, available: $available) {
+    productId
+    available
+    reserved
+    lowStock
+  }
+}
+
+mutation SetProductPrice($productId: ID!, $priceCents: Int!) {
+  setProductPrice(productId: $productId, priceCents: $priceCents) {
+    id
+    priceCents
+  }
+}
+
+mutation RemoveProductPrice($productId: ID!) {
+  removeProductPrice(productId: $productId) {
+    id
+    priceCents
+  }
+}

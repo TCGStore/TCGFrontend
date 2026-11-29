@@ -1,0 +1,51 @@
+fragment AddressFields on Address {
+  recipientName
+  street
+  city
+  region
+  postalCode
+  country
+}
+
+fragment UserFields on User {
+  id
+  email
+  name
+  role
+  createdAt
+  shippingAddress {
+    ...AddressFields
+  }
+}
+
+query Me {
+  me {
+    ...UserFields
+  }
+}
+
+mutation Login($email: String!, $password: String!) {
+  login(email: $email, password: $password) {
+    token
+    expiresAt
+    user {
+      ...UserFields
+    }
+  }
+}
+
+mutation Register($input: RegisterInput!) {
+  register(input: $input) {
+    token
+    expiresAt
+    user {
+      ...UserFields
+    }
+  }
+}
+
+mutation UpdateProfile($input: UpdateProfileInput!) {
+  updateProfile(input: $input) {
+    ...UserFields
+  }
+}
